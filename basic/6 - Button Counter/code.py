@@ -12,18 +12,13 @@ Do not allow the count to be negative
 """
 
 from adafruit_circuitplayground.express import cpx
+cpx.pixels.brightness = 0.3
+count = 0
 
-# Setup code goes here
-# - Import libraries
-# - Set NeoPixel brightness
-# - Initialize variables
-# - Define functions
-# - And so on
+
 
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
-    pass
+    if cpx.button_a:
+        count += 1
+    if cpx.button_b and count > 0:
+        count -= 1

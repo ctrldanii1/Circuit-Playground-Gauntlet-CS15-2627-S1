@@ -7,8 +7,6 @@ Whenever the light detected rises above a certain threshold:
 You may choose the threshold value so that the program works in an expected way.
 """
 
-from adafruit_circuitplayground.express import cpx
-
 # Setup code goes here
 # - Import libraries
 # - Set NeoPixel brightness
@@ -16,10 +14,14 @@ from adafruit_circuitplayground.express import cpx
 # - Define functions
 # - And so on
 
+from adafruit_circuitplayground.express import cpx
+import time
+cpx.pixels.brightness = 0.3
+threshold = 30
+
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
-    pass
+    if cpx.light < threshold:
+        cpx.pixels.fill((255,255,255))
+    else:
+        cpx.pixels.fill((0,0,0))
+    time.sleep(0.1)

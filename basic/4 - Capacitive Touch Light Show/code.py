@@ -11,19 +11,33 @@ Whenever user touches a capacitive touch pad:
         - A7 - 4
 """
 
-from adafruit_circuitplayground.express import cpx
 
-# Setup code goes here
-# - Import libraries
-# - Set NeoPixel brightness
-# - Initialize variables
-# - Define functions
-# - And so on
+from adafruit_circuitplayground.express import cpx
+cpx.pixels.brightness = 0.3
+
+a1_state = False
+a2_state = False
+a3_state = False
+a4_state = False
+a5_state = False
+a6_state = False
+a7_state = False
+#-----------------
+a1_previous = False
+a2_previous = False
+a3_previous = False
+a4_previous = False
+a5_previous = False
+a6_previous = False
+a7_previous = False
 
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
-    pass
+    if cpx.touch_A1 and not a1_previous:
+        a1_state = not a1_state
+        if a1_state:
+            cpx.pixels[5] = (255, 0, 0)
+            cpx.pixels[6] = (255, 0, 0)
+        else:
+            cpx.pixels[5] = (0, 0, 0)
+            cpx.pixels[6] = (0, 0, 0)
+            a1_previous = cpx.touch_A1
