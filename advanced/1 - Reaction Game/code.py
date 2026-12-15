@@ -8,19 +8,52 @@ Create a reaction game that can be played with 2 players. One player will be "Re
     - Include a sound when showing the winner.
 """
 
-from adafruit_circuitplayground.express import cpx
 
-# Setup code goes here
-# - Import libraries
-# - Set NeoPixel brightness
-# - Initialize variables
-# - Define functions
-# - And so on
+from adafruit_circuitplayground.express import cpx
+import random
+import time
+cpx.pixels.brightness = 0.3
 
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
-    pass
+
+    # Starting colors
+    for i in range(5):
+        cpx.pixels[i] = (255, 0, 0)
+    for i in range(5, 10):
+        cpx.pixels[i] = (0, 0, 255)
+    # Random waiting time
+    wait_time = random.randint(2, 6)
+    start = time.monotonic()
+    winner = ""
+    # Check for early presses
+    while time.monotonic() - start < wait_time:
+        if cpx.button_a:
+            winner = "Blue"
+            break
+        elif cpx.button_b:
+            winner = "Red"
+            break
+
+    # If nobody pressed early
+    if winner == "":
+        cpx.pixels.fill((255, 255, 255))
+
+        while True:
+            if cpx.button_a:
+                winner = "Red"
+                break
+
+            elif cpx.button_b:
+                winner = "Blue"
+                break
+
+    # Show winner
+    if winner == "Red":
+        cpx.pixels.fill((255, 0, 0))
+    else:
+        cpx.pixels.fill((0, 0, 255))
+
+    # Winner sound
+    cpx.play_tone(440, 0.5)
+
+    time.sleep(2)
